@@ -1,0 +1,16 @@
+{
+  "name": "conservative",
+  "label": "🟢 保守方案",
+  "description": "仅执行安全删除项，零风险，适合日常清理",
+  "level": ["safe"],
+  "estimatedFree": "5-10 GB",
+  "uacPrompts": 1,
+  "items": [
+    { "category": "系统休眠", "action": "关闭休眠释放 hiberfil.sys", "level": "safe" },
+    { "category": "临时文件", "action": "清理系统和用户临时文件", "level": "safe" },
+    { "category": "浏览器缓存", "action": "清理 Edge 浏览器缓存", "level": "safe" },
+    { "category": "包缓存", "action": "清理 pip/npm/WinGet 缓存", "level": "safe" },
+    { "category": "应用日志", "action": "清理 Adobe 运行日志", "level": "safe" },
+    { "category": "Windows更新", "action": "清理 Windows Update 缓存", "level": "safe" }
+  ]
+}

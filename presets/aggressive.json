@@ -1,0 +1,21 @@
+{
+  "name": "aggressive",
+  "label": "🔴 深度方案",
+  "description": "包含所有可清理项，释放最大空间。含应用数据删除，请确认后使用",
+  "level": ["safe", "suggested", "confirm"],
+  "estimatedFree": "20-30 GB",
+  "uacPrompts": 1,
+  "warning": "此方案会删除钉钉/微信/WPS等应用数据，请确保已备份重要数据",
+  "items": [
+    { "category": "标准方案全部", "action": "包含标准方案所有项目", "level": "safe" },
+    { "category": "WPS数据", "action": "删除 WPS Office 缓存/模板/备份", "level": "confirm" },
+    { "category": "钉钉数据", "action": "删除钉钉聊天记录和文件缓存", "level": "confirm" },
+    { "category": "微信数据", "action": "删除微信/企业微信聊天记录", "level": "confirm" },
+    { "category": "Pixso缓存", "action": "删除 Pixso 设计文件缓存", "level": "confirm" },
+    { "category": "iSlide模板", "action": "删除 iSlide PPT 插件资源", "level": "confirm" },
+    { "category": "AI应用", "action": "删除 ima.copilot 数据", "level": "confirm" },
+    { "category": "开发工具", "action": "删除 Playwright 浏览器", "level": "confirm" },
+    { "category": "办公插件", "action": "删除 WorkBuddy 等插件数据", "level": "confirm" },
+    { "category": "旧版残留", "action": "清理已迁移软件的C盘残留", "level": "confirm" }
+  ]
+}

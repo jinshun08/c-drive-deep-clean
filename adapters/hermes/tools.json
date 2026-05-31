@@ -1,0 +1,40 @@
+<tool>
+  <name>c-drive-deep-clean</name>
+  <description>C盘深度清理 — 一键扫描并清理Windows C盘。全流程仅弹1次UAC，释放5-30GB空间。</description>
+  <parameters>
+    <parameter>
+      <name>preset</name>
+      <type>string</type>
+      <enum>["conservative","standard","aggressive"]</enum>
+      <description>
+        清理方案: conservative(保守,仅安全删除,~5-10GB) | standard(标准,安全+建议,~15-20GB) | aggressive(深度,全部,~20-30GB)
+      </description>
+    </parameter>
+    <parameter>
+      <name>non_interactive</name>
+      <type>boolean</type>
+      <description>非交互模式，直接执行不询问</description>
+    </parameter>
+    <parameter>
+      <name>dry_run</name>
+      <type>boolean</type>
+      <description>仅预览扫描结果，不实际清理</description>
+    </parameter>
+  </parameters>
+  <execution>
+    <command>pwsh -NoProfile -File "E:\AI机器人\skills\C盘深度清理\scripts\c-drive-clean.ps1" -Preset {preset}</command>
+    <timeout>600</timeout>
+    <requires_admin>true</requires_admin>
+    <uac_prompts>1</uac_prompts>
+  </execution>
+  <output>
+    <format>json</format>
+    <schema>
+      {
+        "disk": { "totalGB": 120, "usedGB": 72, "freeGB": 48, "freePct": 40 },
+        "categories": [{ "name": "safe", "label": "安全删除", "totalMB": 14000, "count": 15 }],
+        "freedGB": 22.7
+      }
+    </schema>
+  </output>
+</tool>

@@ -1,0 +1,40 @@
+# Cursor Rules - C盘深度清理
+
+## 触发条件
+当用户提到以下内容时激活此规则：
+- "清理C盘" / "C盘满了" / "磁盘清理" / "释放空间" / "clean C drive"
+
+## Agent 执行流程
+
+### 1. 扫描阶段
+执行扫描脚本获取磁盘状态：
+```powershell
+pwsh -File "scripts/scan-cdrive.ps1" -Output json
+```
+解析返回的 JSON，向用户展示分类结果。
+
+### 2. 确认方案
+询问用户选择：
+- 🟢 保守方案 (safe only) — 5-10 GB
+- 🟡 标准方案 (safe + suggested) — 15-20 GB
+- 🔴 深度方案 (all) — 20-30 GB
+
+### 3. 执行清理
+先执行无需管理员的清理：
+```powershell
+pwsh -File "scripts/safe-clean.ps1" -Preset <choice>
+```
+然后一次性打包执行所有管理员操作：
+```powershell
+Start-Process cmd -ArgumentList "/c `"scripts/admin-clean.bat`"" -Verb RunAs -Wait
+```
+
+### 4. 验证
+```powershell
+pwsh -File "scripts/verify-clean.ps1"
+```
+
+## 重要约束
+- ⚠️ 管理员操作必须打包到一个 batch 中，仅弹 1 次 UAC
+- ⚠️ 非管理员操作先执行，管理员操作最后做
+- ⚠️ aggressive 方案必须警告用户会删除应用数据

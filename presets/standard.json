@@ -1,0 +1,20 @@
+{
+  "name": "standard",
+  "label": "🟡 标准方案",
+  "description": "安全删除 + 建议清理，极低风险，推荐大多数用户使用",
+  "level": ["safe", "suggested"],
+  "estimatedFree": "15-20 GB",
+  "uacPrompts": 1,
+  "items": [
+    { "category": "保守方案全部", "action": "包含保守方案所有项目", "level": "safe" },
+    { "category": "驱动更新缓存", "action": "清理荣耀/华为驱动下载缓存", "level": "suggested" },
+    { "category": "安全日志", "action": "清理奇安信安全日志", "level": "suggested" },
+    { "category": "输入法缓存", "action": "清理搜狗输入法缓存", "level": "suggested" },
+    { "category": "Intel缓存", "action": "清理 Intel 驱动包缓存", "level": "suggested" },
+    { "category": "网盘缓存", "action": "清理百度网盘/夸克网盘缓存", "level": "suggested" },
+    { "category": "应用更新器", "action": "清理各类应用 updater 残留", "level": "suggested" },
+    { "category": "DISM优化", "action": "清理 WinSxS 组件存储", "level": "suggested" },
+    { "category": "用户文件夹", "action": "建议迁移 Desktop/Documents 到D盘", "level": "suggested" },
+    { "category": "字体服务", "action": "建议迁移 Pixso Local Font", "level": "suggested" }
+  ]
+}

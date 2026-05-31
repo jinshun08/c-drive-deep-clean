@@ -1,0 +1,50 @@
+# C盘深度清理 - 小龙虾 Skill
+
+## 安装
+
+1. 将此仓库 Git Clone 到本地
+2. 在小龙虾 Skill 管理中心 → 导入 → 选择 `adapters/xiaolongxia/skill.yaml`
+3. 或者直接在小龙虾对话中输入：`/skill install https://github.com/jsj/c-drive-deep-clean`
+
+## 调用方式
+
+### 一键全流程
+```
+小龙虾，执行C盘深度清理，使用标准方案
+```
+
+### 分步执行
+```
+小龙虾，先扫描一下C盘
+小龙虾，执行安全清理
+小龙虾，关闭系统休眠
+```
+
+### CLI 直接调用
+```powershell
+# 扫描
+pwsh -File scripts\scan-cdrive.ps1 -Output json
+
+# 安全清理 (0次弹窗)
+pwsh -File scripts\safe-clean.ps1 -Preset standard
+
+# 管理员清理 (1次弹窗)
+Start-Process cmd -ArgumentList "/c scripts\admin-clean.bat" -Verb RunAs
+
+# 验证
+pwsh -File scripts\verify-clean.ps1
+```
+
+## 支持的方案
+
+| 方案 | 释放 | 风险 |
+|------|:---:|:---:|
+| 🟢 conservative | 5-10 GB | 零风险 |
+| 🟡 standard | 15-20 GB | 极低 |
+| 🔴 aggressive | 20-30 GB | 需确认 |
+
+## 依赖
+
+- Windows 10/11
+- PowerShell 5.1+
+- 管理员权限 (部分操作，仅1次弹窗)
