@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     C盘深度扫描脚本 - Phase 1
     扫描 C 盘所有可清理/可迁移项，输出标准 JSON
@@ -341,3 +341,4 @@ if ($Output -eq "json") {
         Write-Host ""
     }
 }
+

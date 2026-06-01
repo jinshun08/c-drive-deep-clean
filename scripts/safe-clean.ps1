@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     C盘安全清理脚本 - Phase 3a
     执行无需管理员权限的清理操作（0 次 UAC 弹窗）
@@ -218,3 +218,4 @@ Write-Host "========================================"
     operations  = $operations
     totalFreedMB = [math]::Round($totalFreed / 1MB, 2)
 } | ConvertTo-Json
+

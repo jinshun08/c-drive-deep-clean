@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     C盘深度清理 — 一键全流程入口
 .DESCRIPTION
@@ -124,3 +124,4 @@ Write-Host ""
 
 Write-Host ""
 Write-Host "🎉 C盘深度清理全部完成!"
+

@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     C盘清理验证脚本 - Phase 4
     对比清理前后的磁盘状态，生成 Markdown 报告
@@ -92,3 +92,4 @@ Write-Host "> 扫描时间: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
     disk     = $current
     freedGB  = if ($beforeDisk) { [math]::Round(($current.freeGB - [double]$beforeDisk.freeGB), 2) } else { $null }
 } | ConvertTo-Json
+

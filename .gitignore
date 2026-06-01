@@ -1,0 +1,17 @@
+# Windows
+Thumbs.db
+Desktop.ini
+*.tmp
+*.bak
+
+# PowerShell
+*.ps1.tmp
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
